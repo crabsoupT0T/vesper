@@ -52,6 +52,16 @@ function normalizeTasks(value: unknown): DayTask[] {
   return tasks;
 }
 
+function asMinutes(value: unknown): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return undefined;
+  return Math.round(value);
+}
+
+function asScore(value: unknown): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
+  return Math.min(100, Math.max(0, Math.round(value)));
+}
+
 function asMood(value: unknown): 1 | 2 | 3 | 4 | 5 | undefined {
   return value === 1 || value === 2 || value === 3 || value === 4 || value === 5
     ? value
@@ -77,5 +87,7 @@ export function normalizeLog(log: DayLog, date = log.date): DayLog {
     values: log.values ?? {},
     skipped: log.skipped ?? {},
     tasks: normalizeTasks(log.tasks),
+    focusMinutes: asMinutes(log.focusMinutes),
+    focusScore: asScore(log.focusScore),
   };
 }

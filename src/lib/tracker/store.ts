@@ -41,6 +41,7 @@ type TrackerState = TrackerSnapshot & {
   setFeeling: (feeling: Feeling | undefined, date?: string) => void;
   toggleFactor: (factor: Factor, date?: string) => void;
   setNote: (note: string, date?: string) => void;
+  noteFocus: (minutes: number, score: number, date?: string) => void;
   addTask: (title: string, date?: string) => void;
   toggleTask: (id: string, date: string) => void;
   toggleTaskImportant: (id: string, date: string) => void;
@@ -282,6 +283,18 @@ export const useTracker = create<TrackerState>()(
         const key = date ?? get().selectedDate;
         set({
           logs: patchLog(get().logs, key, (log) => ({ ...log, note })),
+        });
+      },
+      noteFocus: (minutes, score, date) => {
+        const key = date ?? get().selectedDate;
+        const nextMinutes = Math.max(0, Math.round(minutes));
+        const nextScore = Math.min(100, Math.max(0, Math.round(score)));
+        set({
+          logs: patchLog(get().logs, key, (log) => ({
+            ...log,
+            focusMinutes: nextMinutes,
+            focusScore: nextScore,
+          })),
         });
       },
       addTask: (title, date) => {

@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { CompletionRing } from "@/components/tracker/completion-ring";
 import { DayTasks } from "@/components/tracker/day-tasks";
+import { FocusSession } from "@/components/tracker/focus-session";
 import { GlanceWidgets } from "@/components/tracker/glance-widgets";
 import { HabitRow } from "@/components/tracker/habit-row";
 import { InstallHint } from "@/components/tracker/install-hint";
@@ -123,6 +124,7 @@ export function TodayView() {
         {recovered ? " · Back on after a miss" : null}
       </p>
 
+      {today ? <FocusSession /> : null}
       <GlanceWidgets />
       <InstallHint />
 

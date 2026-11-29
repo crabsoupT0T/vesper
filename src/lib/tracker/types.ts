@@ -100,6 +100,8 @@ export type DayLog = {
   values: Record<string, number>;
   skipped: Record<string, true>;
   tasks: DayTask[];
+  focusMinutes?: number;
+  focusScore?: number;
 };
 
 export type TrackerSnapshot = {
